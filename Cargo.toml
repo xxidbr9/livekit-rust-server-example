@@ -1,0 +1,27 @@
+[package]
+name = "backend-server"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+members = ["runner"]
+
+resolver = "2"
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+axum = { version = "0.8.8", features = ["macros"] }  # Web framework
+dotenvy = "0.15"
+livekit-api = "0.4"  # LiveKit
+reqwest = "0.13.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# WebSocket
+socketioxide = { version = "0.18.1", features = ["state", "tracing"] }
+thiserror = "1"
+tokio = { version = "1", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "fs", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
